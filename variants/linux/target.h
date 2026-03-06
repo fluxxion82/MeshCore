@@ -4,7 +4,9 @@
 #include <RadioLib.h>
 #include <helpers/radiolib/RadioLibWrappers.h>
 #include <LinuxBoard.h>
+#if !(USE_CUSTOM_SX1262_WRAPPER) && !(USE_CUSTOM_SX1276_WRAPPER)
 #include <helpers/radiolib/CustomSX1276Wrapper.h>
+#endif
 #include <helpers/sensors/EnvironmentSensorManager.h>
 #ifdef DISPLAY_CLASS
   #include <helpers/ui/SSD1306Display.h>
@@ -13,6 +15,10 @@
 
 #if (USE_CUSTOM_SX1262_WRAPPER)
 #include <helpers/radiolib/LinuxSX1262Wrapper.h>
+#endif
+
+#if (USE_CUSTOM_SX1276_WRAPPER)
+#include <helpers/radiolib/LinuxSX1276Wrapper.h>
 #endif
 
 extern LinuxBoard board;

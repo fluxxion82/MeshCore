@@ -4,6 +4,7 @@
 #include <ctype.h>
 #include "linux/gpio/LinuxGPIOPin.h"
 #include "LinuxBoard.h"
+#include "PortduinoGPIO.h"
 
 int initGPIOPin(uint8_t pinNum, const std::string gpioChipName, uint8_t line)
 {
@@ -27,6 +28,8 @@ int initGPIOPin(uint8_t pinNum, const std::string gpioChipName, uint8_t line)
 }
 
 void portduinoSetup() {
+  // Extend GPIO array for boards with high pin numbers (default is 64)
+  gpioInit(256);
 }
 
 void LinuxBoard::begin() {
@@ -44,22 +47,22 @@ void LinuxBoard::begin() {
                 (int)config.lora_txen_pin);
 
   if (config.lora_nss_pin != RADIOLIB_NC) {
-    initGPIOPin(config.lora_nss_pin, "gpiochip0", config.lora_nss_pin);
+    initGPIOPin(config.lora_nss_pin, config.gpio_chip, config.lora_nss_pin);
   }
   if (config.lora_busy_pin != RADIOLIB_NC) {
-    initGPIOPin(config.lora_busy_pin, "gpiochip0", config.lora_busy_pin);
+    initGPIOPin(config.lora_busy_pin, config.gpio_chip, config.lora_busy_pin);
   }
   if (config.lora_irq_pin != RADIOLIB_NC) {
-    initGPIOPin(config.lora_irq_pin, "gpiochip0", config.lora_irq_pin);
+    initGPIOPin(config.lora_irq_pin, config.gpio_chip, config.lora_irq_pin);
   }
   if (config.lora_reset_pin != RADIOLIB_NC) {
-    initGPIOPin(config.lora_reset_pin, "gpiochip0", config.lora_reset_pin);
+    initGPIOPin(config.lora_reset_pin, config.gpio_chip, config.lora_reset_pin);
   }
   if (config.lora_rxen_pin != RADIOLIB_NC) {
-    initGPIOPin(config.lora_rxen_pin, "gpiochip0", config.lora_rxen_pin);
+    initGPIOPin(config.lora_rxen_pin, config.gpio_chip, config.lora_rxen_pin);
   }
   if (config.lora_txen_pin != RADIOLIB_NC) {
-    initGPIOPin(config.lora_txen_pin, "gpiochip0", config.lora_txen_pin);
+    initGPIOPin(config.lora_txen_pin, config.gpio_chip, config.lora_txen_pin);
   }
 }
 
@@ -110,6 +113,7 @@ int LinuxConfig::load(const char *filename) {
     trim(value);
 
     if (strcmp(key, "spidev") == 0)         spidev = safe_copy(value, 32);
+    else if (strcmp(key, "gpio_chip") == 0) gpio_chip = safe_copy(value, 32);
     else if (strcmp(key, "lora_freq") == 0) lora_freq = atof(value);
     else if (strcmp(key, "lora_bw") == 0)   lora_bw = atof(value);
     else if (strcmp(key, "lora_sf") == 0)   lora_sf = (uint8_t)atoi(value);

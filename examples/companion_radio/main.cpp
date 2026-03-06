@@ -84,6 +84,12 @@ static uint32_t _atoi(const char* sp) {
 #elif defined(STM32_PLATFORM)
   #include <helpers/ArduinoSerialInterface.h>
   ArduinoSerialInterface serial_interface;
+#elif defined(PORTDUINO_PLATFORM)
+  #include <helpers/linux/LinuxTcpInterface.h>
+  LinuxTcpInterface serial_interface;
+  #ifndef TCP_PORT
+    #define TCP_PORT 5000
+  #endif
 #else
   #error "need to define a serial interface"
 #endif
@@ -196,6 +202,9 @@ void setup() {
         false
     #endif
   );
+
+  serial_interface.begin(TCP_PORT);
+  the_mesh.startInterface(serial_interface);
 #elif defined(ESP32)
   SPIFFS.begin(true);
   store.begin();

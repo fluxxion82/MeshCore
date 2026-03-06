@@ -1,0 +1,18 @@
+[Unit]
+Description=MeshCore Companion Radio Daemon
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/meshcored
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+# GPIO/SPI access requires root
+User=root
+WorkingDirectory=/root
+
+[Install]
+WantedBy=multi-user.target

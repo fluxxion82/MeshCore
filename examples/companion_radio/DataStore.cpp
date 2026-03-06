@@ -104,7 +104,9 @@ lfs_ssize_t _getLfsUsedBlockCount(FILESYSTEM* fs) {
 uint32_t DataStore::getStorageUsedKb() const {
 #if defined(ESP32)
   return SPIFFS.usedBytes() / 1024;
-#elif defined(RP2040_PLATFORM) || defined(PORTDUINO_PLATFORM)
+#elif defined(PORTDUINO_PLATFORM)
+  return 0;
+#elif defined(RP2040_PLATFORM)
   FSInfo info;
   info.usedBytes = 0;
   _fs->info(info);
@@ -122,7 +124,9 @@ uint32_t DataStore::getStorageUsedKb() const {
 uint32_t DataStore::getStorageTotalKb() const {
 #if defined(ESP32)
   return SPIFFS.totalBytes() / 1024;
-#elif defined(RP2040_PLATFORM) || defined(PORTDUINO_PLATFORM)
+#elif defined(PORTDUINO_PLATFORM)
+  return 0;
+#elif defined(RP2040_PLATFORM)
   FSInfo info;
   info.totalBytes = 0;
   _fs->info(info);

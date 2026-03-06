@@ -29,6 +29,7 @@ public:
   bool rx_boosted_gain = true;
 
   char* spidev = "/dev/spidev0.0";
+  char* gpio_chip = "gpiochip0";
 
   float lora_tcxo = 1.8f;
 
